@@ -1,0 +1,144 @@
+{
+  "color": [
+    {
+      "name": "start_window_background",
+      "value": "#FAFBFE"
+    },
+    {
+      "name": "theme_canvas",
+      "value": "#FAFBFE"
+    },
+    {
+      "name": "theme_panel",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "theme_surface",
+      "value": "#EFF2F8"
+    },
+    {
+      "name": "theme_surface_hover",
+      "value": "#E8EDF8"
+    },
+    {
+      "name": "theme_selected",
+      "value": "#E1E8FC"
+    },
+    {
+      "name": "theme_user_bubble",
+      "value": "#E8EDFC"
+    },
+    {
+      "name": "theme_attachment",
+      "value": "#EDF1FA"
+    },
+    {
+      "name": "theme_ink",
+      "value": "#18243D"
+    },
+    {
+      "name": "theme_muted",
+      "value": "#526079"
+    },
+    {
+      "name": "theme_placeholder",
+      "value": "#566580"
+    },
+    {
+      "name": "theme_accent",
+      "value": "#344B99"
+    },
+    {
+      "name": "theme_primary",
+      "value": "#344B99"
+    },
+    {
+      "name": "theme_on_primary",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "theme_line",
+      "value": "#DFE5F1"
+    },
+    {
+      "name": "theme_control_line",
+      "value": "#C3CEE1"
+    },
+    {
+      "name": "theme_danger",
+      "value": "#963B25"
+    },
+    {
+      "name": "theme_warning",
+      "value": "#79420A"
+    },
+    {
+      "name": "theme_warning_surface",
+      "value": "#FFF4DB"
+    },
+    {
+      "name": "theme_warning_inset",
+      "value": "#FFFDF6"
+    },
+    {
+      "name": "theme_warning_note",
+      "value": "#FFF7E6"
+    },
+    {
+      "name": "theme_scrim",
+      "value": "#73121A31"
+    },
+    {
+      "name": "theme_markdown_ink",
+      "value": "#18243D"
+    },
+    {
+      "name": "theme_markdown_muted",
+      "value": "#526079"
+    },
+    {
+      "name": "theme_markdown_line",
+      "value": "#DEE4EF"
+    },
+    {
+      "name": "theme_markdown_header",
+      "value": "#EBEFF8"
+    },
+    {
+      "name": "theme_markdown_code",
+      "value": "#F1F3F8"
+    },
+    {
+      "name": "theme_markdown_inline",
+      "value": "#E6ECFA"
+    },
+    {
+      "name": "theme_markdown_quote",
+      "value": "#F0F4FA"
+    },
+    {
+      "name": "theme_markdown_quote_line",
+      "value": "#A2B5DB"
+    },
+    {
+      "name": "theme_danger_primary",
+      "value": "#A23A2A"
+    },
+    {
+      "name": "theme_on_danger",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "theme_icon_surface",
+      "value": "#E8EEFF"
+    },
+    {
+      "name": "theme_cyan_surface",
+      "value": "#E5F2F6"
+    },
+    {
+      "name": "theme_cyan_ink",
+      "value": "#256779"
+    }
+  ]
+}

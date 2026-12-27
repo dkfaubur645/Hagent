@@ -1,0 +1,43 @@
+{
+  "shortcuts": [
+    {
+      "shortcutId": "hagent_todos",
+      "label": "$string:shortcut_todos_label",
+      "icon": "$media:shortcut_todos",
+      "wants": [
+        {
+          "bundleName": "com.chronotune.myapplication",
+          "moduleName": "entry",
+          "abilityName": "EntryAbility",
+          "parameters": { "hagent.shortcut": "todos" }
+        }
+      ]
+    },
+    {
+      "shortcutId": "hagent_ocr",
+      "label": "$string:shortcut_ocr_label",
+      "icon": "$media:shortcut_ocr",
+      "wants": [
+        {
+          "bundleName": "com.chronotune.myapplication",
+          "moduleName": "entry",
+          "abilityName": "EntryAbility",
+          "parameters": { "hagent.shortcut": "ocr" }
+        }
+      ]
+    },
+    {
+      "shortcutId": "hagent_new",
+      "label": "$string:shortcut_new_label",
+      "icon": "$media:shortcut_new",
+      "wants": [
+        {
+          "bundleName": "com.chronotune.myapplication",
+          "moduleName": "entry",
+          "abilityName": "EntryAbility",
+          "parameters": { "hagent.shortcut": "new" }
+        }
+      ]
+    }
+  ]
+}

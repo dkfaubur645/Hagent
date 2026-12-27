@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { parseMarkdown, parseInline, estimateTableColumns, fitTableColumns } from '../entry/src/main/ets/platform/Markdown.ts';
+
+const plain = (spans) => spans.map(span => span.text).join('');
+test('common block structures and rich text', () => {
+  const markdown = '# 标题\n\n这是 **粗体**、*斜体* 和 `内联代码`。\n\n1. 第一项\n  - 第二项\n\n> 引用\n> 第二行\n\n---\n\n```ts\nlet x = 2;\n```';
+  const blocks = parseMarkdown(markdown);
+  assert.deepEqual(blocks.map(block => block.kind), ['heading', 'paragraph', 'list', 'list', 'quote', 'rule', 'code']);
+  assert.equal(blocks[0].level, 1);
+  assert.equal(plain(blocks[1].spans), '这是 粗体、斜体 和 内联代码。');
+  assert.equal(blocks[1].spans.find(span => span.text === '粗体').bold, true);
+  assert.equal(blocks[1].spans.find(span => span.text === '斜体').italic, true);
+  assert.equal(blocks[1].spans.find(span => span.text === '内联代码').code, true);
+  assert.equal(blocks[2].label, '1.');
+  assert.equal(blocks[3].level, 1);
+  assert.equal(blocks[4].text, '引用\n第二行');
+  assert.equal(blocks[6].text, 'let x = 2;');
+  assert.equal(blocks[6].label, 'ts');
+});
+test('nested emphasis, escapes, and unfinished syntax preserve text', () => {
+  const boldItalic = parseInline('**粗体 *斜体***');
+  assert.equal(plain(boldItalic), '粗体 斜体');
+  assert.deepEqual(boldItalic.map(s => [s.bold, s.italic]), [[true, false], [true, true]]);
+  const italicBold = parseInline('*italic **bold***');
+  assert.equal(plain(italicBold), 'italic bold');
+  assert.deepEqual(italicBold.map(s => [s.bold, s.italic]), [[false, true], [true, true]]);
+  assert.equal(plain(parseInline('a \\*literal\\* x_y_z `not closed')), 'a *literal* x_y_z `not closed');
+  assert.equal(plain(parseInline('**streaming')), '**streaming');
+});
+test('links are data only, images and HTML are inert text', () => {
+  const spans = parseInline('[官网](https://example.com/a(b)) ![图](https://example.com/i.png) [恶意](javascript:alert(1)) <script>alert(1)</script>');
+  assert.equal(spans.filter(s => s.link).length, 1);
+  assert.equal(spans.find(s => s.link).link, 'https://example.com/a(b)');
+  assert.match(plain(spans), /图片：图（https:\/\/example.com\/i.png）/);
+  assert.match(plain(spans), /javascript:alert\(1\)/);
+  assert.match(plain(spans), /<script>alert\(1\)<\/script>/);
+});
+test('table columns, escaped pipes and code pipes', () => {
+  const source = '| 项目 | 结果 |\n| :--- | ---: |\n| a\\|b | `a|b` |\n| 甲 | 乙 |';
+  const blocks = parseMarkdown(source);
+  assert.equal(blocks.length, 1);
+  assert.equal(blocks[0].kind, 'table');
+  assert.deepEqual(blocks[0].rows, [['项目', '结果'], ['a|b', '`a|b`'], ['甲', '乙']]);
+});
+test('short three-column tables fill a narrow mobile viewport', () => {
+  const table = parseMarkdown('| 时间 | 事项 | 状态 |\n| --- | --- | --- |\n| 周一 | 梳理需求 | 已完成 |')[0];
+  assert.equal(table.kind, 'table');
+  assert.equal(table.tableColumns.length, 3);
+  assert.ok(table.tableColumns[1] > table.tableColumns[0]);
+  const layout = fitTableColumns(table.tableColumns, 325);
+  assert.equal(layout.total, 323);
+  assert.equal(layout.widths.reduce((a, b) => a + b), 323);
+  assert.ok(layout.widths.every(width => width >= 64 && width <= 224));
+  assert.ok(layout.widths[1] > layout.widths[0]);
+  const rotated = fitTableColumns(table.tableColumns, 450);
+  assert.equal(rotated.total, 448);
+  assert.ok(rotated.widths[0] > layout.widths[0]);
+  assert.ok(table.tableColumns.reduce((a, b) => a + b) < layout.total, 'cached natural widths remain unmodified');
+});
+test('many columns and long cells retain bounded widths and scroll horizontally', () => {
+  const columns = estimateTableColumns([['时间', '非常长的事项'.repeat(10000), '状态', '备注', '责任人', '截止日期']]);
+  assert.equal(columns[1], 224);
+  const narrow = fitTableColumns(columns, 325);
+  assert.ok(narrow.total > 325);
+  assert.deepEqual(narrow.widths, columns, 'natural width is never shrunk to force fitting');
+  const huge = fitTableColumns([NaN, -1, 1e20, 100], 1e20);
+  assert.ok(huge.widths.every(width => width >= 64 && width <= 224));
+  assert.equal(huge.total, 224 * 4);
+  assert.equal(estimateTableColumns([Array(1000).fill('文字')]).length, 16);
+});
+test('streaming code fences, cache behavior and code width', () => {
+  const partial = '开始\n\n~~~python\nprint("hello")';
+  const a = parseMarkdown(partial, true);
+  assert.equal(a[1].kind, 'code');
+  assert.equal(a[1].partial, true);
+  assert.equal(a, parseMarkdown(partial, true));
+  const b = parseMarkdown(partial + '\n~~~', true);
+  assert.equal(b[1].partial, false);
+  assert.notEqual(b[1].key, a[1].key);
+  assert.equal(parseMarkdown(partial, false)[1].partial, false);
+  const completed = parseMarkdown('normal text');
+  assert.equal(completed, parseMarkdown('normal text'));
+  const shortCode = parseMarkdown('```\n任务清单 → 复核 → 交付\n```')[0];
+  assert.ok(shortCode.codeWidth >= 280, 'short code must use a comfortable minimum width');
+  const wideCjk = parseMarkdown('```\n' + '中'.repeat(40) + '\n```')[0];
+  assert.ok(wideCjk.codeWidth >= 600, 'wide characters must not be underestimated as single-width ASCII');
+  const code = parseMarkdown('```\n' + 'a'.repeat(2000) + '\n```')[0];
+  assert.ok(code.codeWidth <= 12000);
+});
+test('bounded parsing preserves oversized content and resists delimiter storms', () => {
+  const long = 'x'.repeat(170000);
+  const blocks = parseMarkdown(long);
+  assert.equal(blocks.map(block => block.text).join(''), long);
+  const many = Array.from({ length: 1000 }, (_, n) => `# title ${n}`).join('\n');
+  const bounded = parseMarkdown(many);
+  assert.ok(bounded.length <= 401);
+  assert.match(bounded.at(-1).text, /title 999$/);
+  const start = performance.now();
+  parseMarkdown(('[*_' + 'x'.repeat(100) + '\n').repeat(1500));
+  assert.ok(performance.now() - start < 2500, 'pathological input should finish quickly');
+});

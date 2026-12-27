@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+
+    <linearGradient id="left" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#899BF9"/><stop offset="100%" stop-color="#4761CE"/></linearGradient>
+    <linearGradient id="right" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#5367CF"/><stop offset="100%" stop-color="#54C3D7"/></linearGradient>
+  </defs>
+  <path fill="#8CA3F7" fill-opacity=".23" d="M42 15C72 3 115 29 116 55C111 33 76 13 42 15ZM14 68C19 93 53 113 85 112C57 123 14 97 14 68Z"/><circle cx="105" cy="88" r="2.4" fill="#66BBD9" fill-opacity=".56"/><circle cx="21" cy="42" r="1.65" fill="#9DAEF4" fill-opacity=".68"/>
+  <path fill="url(#left)" d="M30 45C30 41 32 38 35 36L48 27V57L72 48C80 45 86 46 92 51L100 59L49 77V84L35 94C33 95 30 94 30 91Z"/>
+  <path fill="#4056B9" fill-opacity=".7" d="M30 58L49 66L61 73L49 77L38 74L30 67Z"/>
+  <path fill="url(#right)" d="M99 32V74C99 79 97 83 93 86L81 95V66L57 76C49 79 43 77 37 72L29 64L80 45V43L94 30C96 28 99 29 99 32Z"/>
+  <path fill="#54C3D7" fill-opacity=".53" d="M99 32V47L80 54V45V43L94 30C96 28 99 29 99 32Z"/>
+  <path fill="#899BF9" fill-opacity=".62" d="M30 45C30 41 32 38 35 36L48 27V33L30 49Z"/>
+</svg>

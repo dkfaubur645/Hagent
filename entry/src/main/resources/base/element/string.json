@@ -1,0 +1,40 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "连接自选模型的鸿蒙随身助手"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "使用自选模型对话，整理手机上的文字、文件、待办和日程"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Hagent"
+    },
+    {
+      "name": "shortcut_todos_label",
+      "value": "我的待办"
+    },
+    {
+      "name": "shortcut_ocr_label",
+      "value": "图片提字"
+    },
+    {
+      "name": "shortcut_new_label",
+      "value": "新建对话"
+    },
+    {
+      "name": "microphone_reason",
+      "value": "用于按住说话将语音转为对话草稿文字"
+    },
+    {
+      "name": "widget_display_name",
+      "value": "Hagent 随身待办与速记"
+    },
+    {
+      "name": "widget_desc",
+      "value": "查看本机未完成待办并一键发起语音、提字或新对话"
+    }
+  ]
+}
